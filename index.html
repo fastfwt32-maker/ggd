@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>يوسف - المساعد الأسطوري</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* الهيدر الأسطوري */
+    .legendary-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .legendary-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .legendary-header h1 {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073; }
+      to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6; }
+    }
+
+    .legendary-header p {
+      font-size: 1.5rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    .legendary-badge {
+      display: inline-block;
+      background: gold;
+      color: #1a1a2e;
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* بطاقات الماكرو الأسطورية */
+    .macros-section, .tags-section {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      color: #1a1a2e;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '⚡';
+      position: absolute;
+      left: -30px;
+      top: 0;
+      font-size: 2rem;
+      animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .macro-grid, .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .macro-card, .tag-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .macro-card:hover, .tag-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .macro-card::before, .tag-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: rotate(45deg);
+      animation: cardShine 3s infinite;
+    }
+
+    @keyframes cardShine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .macro-icon, .tag-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .macro-name, .tag-name {
+      font-weight: bold;
+      color: #1a1a2e;
+      margin-bottom: 5px;
+    }
+
+    .macro-value, .tag-desc {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    /* قسم النتائج */
+    .results-section {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      padding: 25px;
+      color: white;
+    }
+
+    .results-title {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .results-content {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      padding: 20px;
+      min-height: 100px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* أزرار التحكم */
+    .control-panel {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      padding: 0 40px 40px 40px;
+      flex-wrap: wrap;
+    }
+
+    .legendary-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .legendary-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .legendary-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .legendary-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+    }
+
+    .legendary-button:active {
+      transform: translateY(0);
+    }
+
+    /* تذييل الصفحة */
+    .footer {
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer span {
+      color: gold;
+      font-weight: bold;
+    }
+
+    /* تلميحات */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 200px;
+      background-color: #1a1a2e;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 10px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      margin-left: -100px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <!-- الهيدر الأسطوري -->
+    <div class="legendary-header">
+      <h1>⚡ يوسف ⚡</h1>
+      <p>المساعد الرقمي الأسطوري - أقوى من الخيال</p>
+      <div class="legendary-badge">
+        ⭐ إصدار 2026 - مجاني 100% ⭐
+      </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+      <!-- قسم الماكروز -->
+      <div class="macros-section">
+        <h2 class="section-title">الماكروز الأسطورية</h2>
+        <div class="macro-grid" id="macroGrid"></div>
+      </div>
+
+      <!-- قسم التاجات -->
+      <div class="tags-section">
+        <h2 class="section-title">التاجات الأسطورية</h2>
+        <div class="tag-grid" id="tagGrid"></div>
+      </div>
+
+      <!-- قسم النتائج -->
+      <div class="results-section">
+        <div class="results-title">
+          <span>📊</span>
+          <span>نتائج التنفيذ</span>
+        </div>
+        <div class="results-content" id="results">
+          اضغط على أي عنصر لرؤية النتائج...
+        </div>
+      </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="control-panel">
+      <button class="legendary-button" onclick="window.youssef.fullAnalytics()">
+        🚀 تشغيل كل شيء
+      </button>
+      <button class="legendary-button" onclick="window.youssef.trackAllClicks()">
+        👆 تتبع كل النقرات
+      </button>
+      <button class="legendary-button" onclick="window.youssef.trackAllForms()">
+        📝 تتبع كل النماذج
+      </button>
+      <button class="legendary-button" onclick="clearResults()">
+        🧹 مسح النتائج
+      </button>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <div class="footer">
+      <span>يوسف</span> - الإصدار الأسطوري 2026 | جميع الحقوق محفوظة لـ <span>⚡ يوسف ⚡</span>
+    </div>
+  </div>
+
+  <script>
+    // ==================== الكود الأسطوري ليوسف ====================
+    (function() {
+      // تهيئة البيئة
+      const w = window;
+      const d = document;
+      const n = navigator;
+      
+      // إنشاء dataLayer إذا لم يكن موجوداً
+      w.dataLayer = w.dataLayer || [];
+      
+      // الكائن الرئيسي ليوسف
+      const youssef = {
+        version: '69-أسطورة',
+        name: 'يوسف',
+        title: 'المساعد الأسطوري',
+        
+        // ========== الماكروز (المتغيرات) ==========
+        macro: function(name, defaultValue = '') {
+          const macros = {
+            // معلومات المتصفح
+            'userAgent': n.userAgent || '',
+            'platform': n.platform || '',
+            'language': n.language || n.userLanguage || 'ar',
+            'cookieEnabled': n.cookieEnabled ? 'نعم' : 'لا',
+            'online': n.onLine ? 'متصل' : 'غير متصل',
+            'hardwareConcurrency': n.hardwareConcurrency || 'غير معروف',
+            
+            // معلومات الصفحة
+            'url': w.location.href,
+            'host': w.location.hostname,
+            'path': w.location.pathname,
+            'protocol': w.location.protocol,
+            'origin': w.location.origin,
+            'referrer': d.referrer || 'مباشر',
+            'title': d.title || 'يوسف - الأسطورة',
+            'charset': d.characterSet || 'UTF-8',
+            'contentType': d.contentType || 'text/html',
+            'lastModified': d.lastModified || '',
+            
+            // معلومات الشاشة
+            'screenWidth': w.screen.width,
+            'screenHeight': w.screen.height,
+            'availWidth': w.screen.availWidth,
+            'availHeight': w.screen.availHeight,
+            'colorDepth': w.screen.colorDepth,
+            'pixelDepth': w.screen.pixelDepth,
+            'orientation': w.screen.orientation ? w.screen.orientation.type : 'غير معروف',
+            
+            // معلومات النافذة
+            'innerWidth': w.innerWidth,
+            'innerHeight': w.innerHeight,
+            'outerWidth': w.outerWidth,
+            'outerHeight': w.outerHeight,
+            'scrollX': w.scrollX,
+            'scrollY': w.scrollY,
+            'pageXOffset': w.pageXOffset,
+            'pageYOffset': w.pageYOffset,
+            
+            // معلومات الوقت
+            'timestamp': Date.now(),
+            'timestampISO': new Date().toISOString(),
+            'date': new Date().toLocaleDateString('ar-EG'),
+            'time': new Date().toLocaleTimeString('ar-EG'),
+            'timezone': Intl.DateTimeFormat().resolvedOptions().timeZone,
+            'timezoneOffset': new Date().getTimezoneOffset(),
+            
+            // معلومات عشوائية
+            'random': Math.random(),
+            'randomInt': Math.floor(Math.random() * 1000000),
+            'randomId': Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15),
+            
+            // معلومات الجهاز
+            'isMobile': /Mobile|Android|iPhone|iPad|iPod/i.test(n.userAgent) ? 'نعم' : 'لا',
+            'isTablet': /Tablet|iPad/i.test(n.userAgent) ? 'نعم' : 'لا',
+            'isDesktop': !(/Mobile|Android|iPhone|iPad|iPod|Tablet/i.test(n.userAgent)) ? 'نعم' : 'لا',
+            'isIOS': /iPad|iPhone|iPod/i.test(n.userAgent) ? 'نعم' : 'لا',
+            'isAndroid': /Android/i.test(n.userAgent) ? 'نعم' : 'لا',
+            'isWindows': /Windows/i.test(n.userAgent) ? 'نعم' : 'لا',
+            'isMac': /Mac/i.test(n.userAgent) ? 'نعم' : 'لا',
+            'isLinux': /Linux/i.test(n.userAgent) && !/Android/i.test(n.userAgent) ? 'نعم' : 'لا',
+            
+            // معلومات المتصفح
+            'browser': (function() {
+              const ua = n.userAgent;
+              if (ua.indexOf('Chrome') > -1) return 'Chrome';
+              if (ua.indexOf('Firefox') > -1) return 'Firefox';
+              if (ua.indexOf('Safari') > -1) return 'Safari';
+              if (ua.indexOf('Edge') > -1) return 'Edge';
+              if (ua.indexOf('Opera') > -1 || ua.indexOf('OPR') > -1) return 'Opera';
+              return 'غير معروف';
+            })(),
+            
+            // معلومات يوسف الخاصة
+            'youssef': '⚡ الأسطورة ⚡',
+            'youssefPower': 'غير محدود',
+            'youssefWisdom': 'لا حدود للحكمة',
+            'youssefStrength': 'أقوى من ألف رجل',
+            
+            // أداء الصفحة
+            'loadTime': w.performance ? Math.round(w.performance.now()) : 0,
+            'domReady': d.readyState,
+            
+            // الكوكيز
+            'cookie': d.cookie,
+            'cookiesEnabled': n.cookieEnabled ? 'مفعلة' : 'معطلة',
+            
+            // Local Storage
+            'localStorage': (() => {
+              try {
+                return localStorage.length + ' عنصر';
+              } catch(e) {
+                return 'غير متاح';
+              }
+            })(),
+            
+            // Session Storage
+            'sessionStorage': (() => {
+              try {
+                return sessionStorage.length + ' عنصر';
+              } catch(e) {
+                return 'غير متاح';
+              }
+            })(),
+            
+            // أحدث حدث
+            'lastEvent': '',
+            'lastEventType': '',
+            'lastElement': '',
+            'lastElementId': '',
+            'lastElementClass': '',
+            'lastElementText': '',
+            'lastElementUrl': '',
+            
+            // إحصائيات يوسف
+            'clicksTracked': 0,
+            'formsTracked': 0,
+            'eventsProcessed': 0,
+            'uptime': 0
+          };
+          
+          return macros[name] !== undefined ? macros[name] : defaultValue;
+        },
+        
+        // ========== التاجات (الأحداث) ==========
+        tag: {
+          // تاج عرض الصفحة
+          pageView: function(data = {}) {
+            const event = {
+              event: 'page_view',
+              pageTitle: youssef.macro('title'),
+              pageUrl: youssef.macro('url'),
+              pageHost: youssef.macro('host'),
+              pagePath: youssef.macro('path'),
+              referrer: youssef.macro('referrer'),
+              screenSize: youssef.macro('screenWidth') + 'x' + youssef.macro('screenHeight'),
+              viewportSize: youssef.macro('innerWidth') + 'x' + youssef.macro('innerHeight'),
+              timestamp: youssef.macro('timestamp'),
+              ...data
+            };
+            window.dataLayer.push(event);
+            youssef.updateResults('📄 تم تسجيل مشاهدة الصفحة', event);
+            return event;
+          },
+          
+          // تاج النقر
+          click: function(element, data = {}) {
+            if (!element) return;
+            
+            const tagName = element.tagName?.toLowerCase() || '';
+            const elementUrl = element.href || element.action || element.src || '';
+            
+            const event = {
+              event: 'click',
+              elementId: element.id || '',
+              elementClasses: element.className || '',
+              elementText: (element.innerText || element.value || '').substring(0, 100),
+              elementUrl: elementUrl,
+              elementTag: tagName,
+              isExternal: elementUrl && !elementUrl.includes(w.location.hostname),
+              isDownload: /\.(pdf|doc|docx|xls|xlsx|zip|rar|exe|apk)$/i.test(elementUrl),
+              isMailto: elementUrl.startsWith('mailto:'),
+              isTel: elementUrl.startsWith('tel:'),
+              pageUrl: youssef.macro('url'),
+              ...data
+            };
+            
+            window.dataLayer.push(event);
+            youssef.macro('clicksTracked', Number(youssef.macro('clicksTracked')) + 1);
+            youssef.updateResults('👆 تم تسجيل نقرة', event);
+            
+            // تاج إضافي للروابط الخارجية
+            if (event.isExternal) {
+              const outboundEvent = {
+                event: 'outbound_click',
+                linkUrl: elementUrl,
+                linkText: event.elementText,
+                pageUrl: youssef.macro('url')
+              };
+              window.dataLayer.push(outboundEvent);
+            }
+            
+            return event;
+          },
+          
+          // تاج التمرير
+          scroll: function(threshold = 25) {
+            const depth = Math.round((w.scrollY / (d.documentElement.scrollHeight - w.innerHeight)) * 100) || 0;
+            
+            if (depth >= threshold && depth < threshold + 25) {
+              const event = {
+                event: 'scroll_depth',
+                scrollDepth: depth,
+                scrollThreshold: threshold,
+                pageUrl: youssef.macro('url')
+              };
+              window.dataLayer.push(event);
+            }
+            
+            if (depth >= 100) {
+              const event = {
+                event: 'scroll_complete',
+                scrollDepth: 100,
+                pageUrl: youssef.macro('url')
+              };
+              window.dataLayer.push(event);
+            }
+            
+            return depth;
+          },
+          
+          // تاج الوقت على الصفحة
+          timeOnPage: function(seconds = 30) {
+            setTimeout(() => {
+              const event = {
+                event: 'time_on_page',
+                seconds: seconds,
+                pageUrl: youssef.macro('url')
+              };
+              window.dataLayer.push(event);
+              youssef.updateResults('⏱️ مرت ' + seconds + ' ثانية على الصفحة', event);
+            }, seconds * 1000);
+          },
+          
+          // تاج إرسال النموذج
+          formSubmit: function(form, data = {}) {
+            if (!form) return;
+            
+            const formData = {};
+            if (form.elements) {
+              for (let i = 0; i < form.elements.length; i++) {
+                const el = form.elements[i];
+                if (el.name && el.value) {
+                  formData[el.name] = el.value.substring(0, 100);
+                }
+              }
+            }
+            
+            const event = {
+              event: 'form_submit',
+              formId: form.id || '',
+              formClasses: form.className || '',
+              formName: form.name || '',
+              formData: formData,
+              pageUrl: youssef.macro('url'),
+              ...data
+            };
+            
+            window.dataLayer.push(event);
+            youssef.macro('formsTracked', Number(youssef.macro('formsTracked')) + 1);
+            youssef.updateResults('📝 تم تسجيل إرسال نموذج', event);
+            return event;
+          },
+          
+          // تاج حدث مخصص
+          customEvent: function(eventName, data = {}) {
+            if (!eventName) return;
+            
+            const event = {
+              event: eventName,
+              timestamp: youssef.macro('timestamp'),
+              pageUrl: youssef.macro('url'),
+              ...data
+            };
+            
+            window.dataLayer.push(event);
+            youssef.macro('eventsProcessed', Number(youssef.macro('eventsProcessed')) + 1);
+            youssef.updateResults('🎯 حدث مخصص: ' + eventName, event);
+            return event;
+          },
+          
+          // تاج تفاعل المستخدم الكامل
+          userEngagement: function() {
+            // تتبع التمرير
+            let lastScrollCheck = 0;
+            w.addEventListener('scroll', () => {
+              const now = Date.now();
+              if (now - lastScrollCheck > 1000) {
+                lastScrollCheck = now;
+                youssef.tag.scroll();
+              }
+            });
+            
+            // تتبع وقت المكوث
+            youssef.tag.timeOnPage(30);
+            youssef.tag.timeOnPage(60);
+            youssef.tag.timeOnPage(120);
+            
+            // تتبع الخروج
+            w.addEventListener('beforeunload', () => {
+              const event = {
+                event: 'page_exit',
+                timeOnPage: Math.round((Date.now() - youssef.macro('timestamp')) / 1000),
+                scrollDepth: youssef.tag.scroll(),
+                pageUrl: youssef.macro('url')
+              };
+              window.dataLayer.push(event);
+            });
+          }
+        },
+        
+        // ========== أدوات مساعدة ==========
+        utils: {
+          getParameter: function(name) {
+            const urlParams = new URLSearchParams(w.location.search);
+            return urlParams.get(name) || '';
+          },
+          
+          getCookie: function(name) {
+            const match = d.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? decodeURIComponent(match[2]) : '';
+          },
+          
+          setCookie: function(name, value, days = 30) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            d.cookie = name + '=' + encodeURIComponent(value) + ';expires=' + date.toUTCString() + ';path=/';
+          },
+          
+          getLocalStorage: function(key) {
+            try { return localStorage.getItem(key) || ''; } catch(e) { return ''; }
+          },
+          
+          setLocalStorage: function(key, value) {
+            try { localStorage.setItem(key, value); return true; } catch(e) { return false; }
+          },
+          
+          formatJSON: function(obj) {
+            return JSON.stringify(obj, null, 2);
+          }
+        },
+        
+        // ========== دوال الربط التلقائي ==========
+        trackAllClicks: function() {
+          d.addEventListener('click', (e) => {
+            const target = e.target.closest('a, button, input[type="submit"], input[type="button"]');
+            if (target) youssef.tag.click(target);
+          });
+          youssef.updateResults('👆 تم تفعيل تتبع جميع النقرات');
+        },
+        
+        trackAllForms: function() {
+          d.addEventListener('submit', (e) => {
+            youssef.tag.formSubmit(e.target);
+          });
+          youssef.updateResults('📝 تم تفعيل تتبع جميع النماذج');
+        },
+        
+        trackExternalLinks: function() {
+          d.addEventListener('click', (e) => {
+            const link = e.target.closest('a');
+            if (link && link.href && !link.href.includes(w.location.hostname)) {
+              youssef.tag.click(link, { event: 'external_link' });
+            }
+          });
+        },
+        
+        fullAnalytics: function() {
+          youssef.tag.pageView();
+          youssef.tag.userEngagement();
+          youssef.trackAllClicks();
+          youssef.trackAllForms();
+          youssef.trackExternalLinks();
+          youssef.updateResults('🚀 تم تشغيل نظام التحليلات الكامل');
+        },
+        
+        // ========== تحديث واجهة النتائج ==========
+        updateResults: function(message, data = null) {
+          const resultsDiv = document.getElementById('results');
+          if (!resultsDiv) return;
+          
+          const timestamp = new Date().toLocaleTimeString('ar-EG');
+          let html = `<div style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px;">
+            <span style="color: gold;">[${timestamp}]</span> ${message}
+          </div>`;
+          
+          if (data) {
+            html += `<pre style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 10px; overflow-x: auto;">${this.utils.formatJSON(data)}</pre>`;
+          }
+          
+          resultsDiv.innerHTML = html + resultsDiv.innerHTML;
+          if (resultsDiv.children.length > 10) {
+            resultsDiv.removeChild(resultsDiv.lastChild);
+          }
+        },
+        
+        // ========== التهيئة ==========
+        init: function() {
+          // تحديث الوقت النشط كل ثانية
+          setInterval(() => {
+            const uptime = Math.floor((Date.now() - this.macro('timestamp')) / 1000);
+            this.macro('uptime', uptime);
+          }, 1000);
+          
+          // تسجيل بدء التشغيل
+          this.updateResults('⚡ تم تشغيل نظام يوسف الأسطوري بنجاح');
+          this.tag.pageView({ event: 'youssef_init' });
+          
+          // عرض إحصائيات سريعة
+          console.log('⚡ يوسف الأسطوري جاهز للعمل ⚡');
+          console.log('الإصدار:', this.version);
+          console.log('الماكروز المتوفرة:', Object.keys(this.macro({})).length);
+        }
+      };
+      
+      // ========== دوال مساعدة للنافذة ==========
+      window.youssef = youssef;
+      window.ysf = youssef; // اختصار
+      
+      // ========== تهيئة الواجهة ==========
+      function initUI() {
+        // الماكروز
+        const macroGrid = document.getElementById('macroGrid');
+        if (macroGrid) {
+          const macros = [
+            { name: 'userAgent', icon: '🖥️', desc: 'وكيل المستخدم' },
+            { name: 'url', icon: '🔗', desc: 'رابط الصفحة' },
+            { name: 'title', icon: '📄', desc: 'عنوان الصفحة' },
+            { name: 'timestamp', icon: '⏰', desc: 'الوقت الحالي' },
+            { name: 'isMobile', icon: '📱', desc: 'هل هو جوال؟' },
+            { name: 'browser', icon: '🌐', desc: 'نوع المتصفح' },
+            { name: 'screenWidth', icon: '📏', desc: 'عرض الشاشة' },
+            { name: 'random', icon: '🎲', desc: 'رقم عشوائي' },
+            { name: 'language', icon: '🗣️', desc: 'اللغة' },
+            { name: 'youssef', icon: '⚡', desc: 'قوة يوسف' }
+          ];
+          
+          macros.forEach(m => {
+            const card = document.createElement('div');
+            card.className = 'macro-card tooltip';
+            card.innerHTML = `
+              <div class="macro-icon">${m.icon}</div>
+              <div class="macro-name">${m.name}</div>
+              <div class="macro-value">${youssef.macro(m.name).toString().substring(0, 20)}</div>
+              <span class="tooltiptext">${m.desc}</span>
+            `;
+            card.onclick = () => {
+              const value = youssef.macro(m.name);
+              youssef.updateResults(`📊 قيمة ${m.name}:`, { [m.name]: value });
+            };
+            macroGrid.appendChild(card);
+          });
+        }
+        
+        // التاجات
+        const tagGrid = document.getElementById('tagGrid');
+        if (tagGrid) {
+          const tags = [
+            { name: 'pageView', icon: '📄', desc: 'تسجيل مشاهدة الصفحة' },
+            { name: 'click', icon: '👆', desc: 'تسجيل نقرة' },
+            { name: 'scroll', icon: '⬇️', desc: 'تسجيل تمرير' },
+            { name: 'timeOnPage', icon: '⏱️', desc: 'تسجيل الوقت' },
+            { name: 'formSubmit', icon: '📝', desc: 'تسجيل نموذج' },
+            { name: 'customEvent', icon: '🎯', desc: 'حدث مخصص' }
+          ];
+          
+          tags.forEach(t => {
+            const card = document.createElement('div');
+            card.className = 'tag-card tooltip';
+            card.innerHTML = `
+              <div class="tag-icon">${t.icon}</div>
+              <div class="tag-name">${t.name}</div>
+              <div class="tag-desc">${t.desc}</div>
+              <span class="tooltiptext">اضغط للتنفيذ</span>
+            `;
+            card.onclick = () => {
+              if (t.name === 'pageView') youssef.tag.pageView();
+              if (t.name === 'click') youssef.tag.click(document.body);
+              if (t.name === 'scroll') youssef.tag.scroll();
+              if (t.name === 'timeOnPage') youssef.tag.timeOnPage(5);
+              if (t.name === 'formSubmit') {
+                const form = document.querySelector('form');
+                if (form) youssef.tag.formSubmit(form);
+                else youssef.updateResults('❌ لا يوجد نموذج في الصفحة');
+              }
+              if (t.name === 'customEvent') youssef.tag.customEvent('test_event', { test: 'قيمة' });
+            };
+            tagGrid.appendChild(card);
+          });
+        }
+      }
+      
+      // ========== دالة مسح النتائج ==========
+      window.clearResults = function() {
+        const resultsDiv = document.getElementById('results');
+        if (resultsDiv) {
+          resultsDiv.innerHTML = 'تم مسح النتائج...';
+        }
+      };
+      
+      // ========== بدء التشغيل ==========
+      if (d.readyState === 'loading') {
+        d.addEventListener('DOMContentLoaded', () => {
+          youssef.init();
+          initUI();
+        });
+      } else {
+        youssef.init();
+        initUI();
+      }
+      
+      // ========== إضافة مستمع دائم للنقرات ==========
+      d.addEventListener('click', (e) => {
+        youssef.macro('lastEvent', 'click');
+        youssef.macro('lastEventType', e.type);
+        youssef.macro('lastElement', e.target.tagName);
+        youssef.macro('lastElementId', e.target.id || '');
+        youssef.macro('lastElementClass', e.target.className || '');
+        youssef.macro('lastElementText', (e.target.innerText || '').substring(0, 50));
+        youssef.macro('lastElementUrl', e.target.href || e.target.action || '');
+      });
+      
+    })();
+  </script>
+</body>
+</html>
